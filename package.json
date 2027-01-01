@@ -1,0 +1,29 @@
+{
+  "name": "tank-rumble",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tank Rumble — real-time online multiplayer top-down tank arena",
+  "scripts": {
+    "dev": "NODE_ENV=development tsx src/server/index.ts",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && esbuild src/server/index.ts --bundle --platform=node --format=esm --outfile=dist/server.mjs --packages=external",
+    "start": "NODE_ENV=production node dist/server.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.5.13",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.4.6",
+    "vitest": "^5.1.2"
+  }
+}
